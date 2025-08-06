@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Your Appointments{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <div class="d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Your Appointments</h4>
+            <a href="{{ url_for('patient.book_appointment') }}" class="btn btn-light">
+                <i class="bi bi-plus-circle"></i> New Appointment
+            </a>
+        </div>
+    </div>
+    <div class="card-body">
+        {% if appointments %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th>Urgency</th>
+                        <th>Doctor</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in appointments %}
+                    <tr>
+                        <td>{{ format_datetime(appointment.scheduled_time) }}</td>
+                        <td>{{ appointment.department|title }}</td>
+                        <td>
+                            <span class="badge bg-{{ 'success' if appointment.status == 'completed' else 'warning' }}">
+                                {{ appointment.status|title }}
+                            </span>
+                        </td>
+                        <td>
+                            {% set urgency_colors = ['bg-success', 'bg-info', 'bg-warning', 'bg-danger', 'bg-danger'] %}
+                            <span class="badge {{ urgency_colors[appointment.urgency_level-1] }}">
+                                Level {{ appointment.urgency_level }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if appointment.doctor %}
+                                Dr. {{ appointment.doctor.last_name }}
+                            {% else %}
+                                Not assigned
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('patient.view_appointment', appointment_id=appointment.id) }}" 
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i> View
+                            </a>
+                            {% if appointment.status == 'scheduled' %}
+                            <a href="{{ url_for('patient.reschedule_appointment', appointment_id=appointment.id) }}" 
+                               class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-calendar-check"></i> Reschedule
+                            </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            You don't have any appointments yet. Book your first appointment now!
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+/* Custom styles for the hospital management system */
+
+/* General styles */
+body {
+    background-color: #f8f9fa;
+    padding-bottom: 60px;
+}
+
+/* Navbar customization */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Card customization */
+.card {
+    border: none;
+    box-shadow: 0 0 15px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.card-header {
+    border-bottom: none;
+}
+
+/* Table customization */
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    border-bottom: none;
+    font-weight: 600;
+}
+
+/* Form customization */
+.form-control, .form-select {
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.btn {
+    border-radius: 8px;
+    padding: 10px 20px;
+}
+
+/* Badge customization */
+.badge {
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+/* Alert customization */
+.alert {
+    border-radius: 8px;
+}
+
+/* Custom spacing */
+.mb-6 {
+    margin-bottom: 4rem;
+}
+
+/* Custom width */
+.w-40 {
+    width: 40%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .table-responsive {
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+    }
+}

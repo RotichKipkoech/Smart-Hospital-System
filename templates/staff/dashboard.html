@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}Staff Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h2 class="mb-4">Welcome, {{ current_user.first_name }}</h2>
+        
+        {% if current_user.role == 'doctor' %}
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Your Upcoming Appointments</h5>
+            </div>
+            <div class="card-body">
+                {% if appointments %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Time</th>
+                                <th>Patient</th>
+                                <th>Department</th>
+                                <th>Urgency</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for appointment in appointments %}
+                            <tr>
+                                <td>{{ format_datetime(appointment.scheduled_time, 'short') }}</td>
+                                <td>{{ appointment.patient.first_name }} {{ appointment.patient.last_name }}</td>
+                                <td>{{ appointment.department|title }}</td>
+                                <td>
+                                    <span class="badge bg-{{ ['success', 'info', 'warning', 'danger', 'danger'][appointment.urgency_level-1] }}">
+                                        Level {{ appointment.urgency_level }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-{{ 'success' if appointment.status == 'completed' else 'warning' }}">
+                                        {{ appointment.status|title }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('staff.view_appointment', appointment_id=appointment.id) }}" 
+                                       class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    You don't have any upcoming appointments.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2 d-md-flex">
+                    <a href="{{ url_for('staff.appointments') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-calendar-check"></i> View All Appointments
+                    </a>
+                    {% if current_user.role in ['doctor', 'nurse', 'receptionist'] %}
+                    <a href="{{ url_for('staff.manage_resources') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-gear"></i> Manage Resources
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Your Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h6 class="card-subtitle mb-1 text-muted">Name</h6>
+                    <p class="card-text">{{ current_user.first_name }} {{ current_user.last_name }}</p>
+                </div>
+                <div class="mb-3">
+                    <h6 class="card-subtitle mb-1 text-muted">Role</h6>
+                    <p class="card-text">{{ current_user.role|title }}</p>
+                </div>
+                <div class="mb-3">
+                    <h6 class="card-subtitle mb-1 text-muted">Department</h6>
+                    <p class="card-text">{{ current_user.department|title }}</p>
+                </div>
+            </div>
+        </div>
+        
+        {% if current_user.role in ['doctor', 'nurse', 'receptionist'] %}
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Department Resources</h5>
+            </div>
+            <div class="card-body">
+                {% if resources %}
+                <div class="list-group list-group-flush">
+                    {% for resource in resources %}
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">{{ resource.identifier }}</h6>
+                            <span class="badge bg-{{ 'success' if resource.current_status == 'available' else 'warning' }}">
+                                {{ resource.current_status|title }}
+                            </span>
+                        </div>
+                        <small class="text-muted">{{ resource.type|title }} • {{ resource.location }}</small>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    No resources found in your department.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if notifications %}
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Recent Notifications</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for notification in notifications[:3] %}
+                    <a href="{% if notification.link and notification.link_is_endpoint %}
+    {{ url_for(notification.link, **(notification.link_args or {})) }}
+{% elif notification.link %}
+    {{ notification.link }}
+{% else %}
+    #
+{% endif %}"
+class="list-group-item list-group-item-action {% if not notification.is_read %}list-group-item-primary{% endif %}">
+
+
+                        <div class="d-flex w-100 justify-content-between">
+                            <small>{{ format_datetime(notification.created_at, 'short') }}</small>
+                        </div>
+                        <p class="mb-1">{{ notification.message }}</p>
+                    </a>
+                    {% endfor %}
+                    <a href="{{ url_for('staff.notifications') }}" class="list-group-item list-group-item-action text-center">
+                        View all notifications
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

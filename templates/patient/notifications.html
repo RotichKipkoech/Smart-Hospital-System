@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Your Notifications{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <div class="d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Your Notifications</h4>
+            <span class="badge bg-light text-dark">
+                {{ notifications|length }} total
+            </span>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        {% if notifications %}
+        <div class="list-group list-group-flush">
+            {% for notification in notifications %}
+            <a href="{{ notification.link if notification.link else '#' }}"
+               class="list-group-item list-group-item-action {% if not notification.is_read %}list-group-item-primary{% endif %}">
+                <div class="d-flex w-100 justify-content-between">
+                    <h6 class="mb-1">{{ notification.message }}</h6>
+                    <small>{{ format_datetime(notification.created_at) }}</small>
+                </div>
+                {% if notification.link %}
+                <small>Click to view details</small>
+                {% endif %}
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="p-4 text-center">
+            <p class="text-muted">You don't have any notifications yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

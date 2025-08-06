@@ -1,0 +1,22 @@
+{% if current_user.role == 'doctor' %}
+    <div class="mb-3">
+        {{ form.actual_start.label(class="form-label") }}
+        {{ form.actual_start(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.actual_end.label(class="form-label") }}
+        {{ form.actual_end(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.diagnosis.label(class="form-label") }}
+        {{ form.diagnosis(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.treatment_notes.label(class="form-label") }}
+        {{ form.treatment_notes(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.prescribed_medication.label(class="form-label") }}
+        {{ form.prescribed_medication(class="form-control") }}
+    </div>
+{% endif %}

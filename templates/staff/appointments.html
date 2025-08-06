@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Appointments Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <div class="d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">
+                {% if current_user.role == 'doctor' %}
+                Your Appointments
+                {% else %}
+                Department Appointments
+                {% endif %}
+            </h4>
+            <div class="dropdown">
+                <button class="btn btn-light dropdown-toggle" type="button" id="filterDropdown" data-bs-toggle="dropdown">
+                    Filter
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="?status=all">All</a></li>
+                    <li><a class="dropdown-item" href="?status=scheduled">Scheduled</a></li>
+                    <li><a class="dropdown-item" href="?status=checked_in">Checked In</a></li>
+                    <li><a class="dropdown-item" href="?status=completed">Completed</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+    <form class="mb-3" method="get">
+        <div class="input-group">
+            <input type="text" name="search" class="form-control" placeholder="Search by patient name or department..." value="{{ search_query or '' }}">
+            <button class="btn btn-outline-secondary" type="submit">Search</button>
+        </div>
+    </form>
+
+    <div class="card-body">
+        {% if appointments %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Time</th>
+                        <th>Patient</th>
+                        <th>Department</th>
+                        <th>Urgency</th>
+                        <th>Status</th>
+                        <th>Doctor</th>
+                        <th>Diagnosis</th>
+                        <th>Treatment</th>
+                        <th>Medication</th>
+                        <th>Actual Start</th>
+                        <th>Actual End</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in appointments %}
+                    <tr>
+                        <td>{{ format_datetime(appointment.scheduled_time, 'short') }}</td>
+                        <td>{{ appointment.patient.first_name }} {{ appointment.patient.last_name }}</td>
+                        <td>{{ appointment.department|title }}</td>
+                        <td>
+                            <span class="badge bg-{{ ['success', 'info', 'warning', 'danger', 'danger'][appointment.urgency_level-1] }}">
+                                Level {{ appointment.urgency_level }}
+                            </span>
+                        </td>
+                        <td>
+                            {% set status_color = {
+                                'completed': 'success',
+                                'scheduled': 'warning',
+                                'checked_in': 'info',
+                                'cancelled': 'secondary'
+                            }[appointment.status] %}
+                            <span class="badge bg-{{ status_color }}">
+                                {{ appointment.status|title }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if appointment.doctor %}
+                                Dr. {{ appointment.doctor.last_name }}
+                            {% else %}
+                                Not assigned
+                            {% endif %}
+                        </td>
+                        <td>{{ appointment.diagnosis or '—' }}</td>
+                        <td>{{ appointment.treatment_notes or '—' }}</td>
+                        <td>{{ appointment.prescribed_medication or '—' }}</td>
+                        <td>{{ format_datetime(appointment.actual_start, 'short') if appointment.actual_start else '—' }}</td>
+                        <td>{{ format_datetime(appointment.actual_end, 'short') if appointment.actual_end else '—' }}</td>
+                        <td>
+                            <a href="{{ url_for('staff.view_appointment', appointment_id=appointment.id) }}" 
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i> View
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            No appointments found.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Wayfinding{% endblock %}
+
+{% block styles %}
+<style>
+    .wayfinding-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem;
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+    .map-container {
+        background-color: white;
+        border-radius: 8px;
+        padding: 1rem;
+        margin: 2rem 0;
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #dee2e6;
+    }
+    .direction-steps {
+        background-color: white;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    .step {
+        display: flex;
+        margin-bottom: 1rem;
+    }
+    .step-number {
+        width: 30px;
+        height: 30px;
+        background-color: #0d6efd;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        flex-shrink: 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="wayfinding-container">
+    <div class="text-center mb-4">
+        <h2>Directions to {{ appointment.department|title }}</h2>
+        <p class="lead">Follow these directions to reach your appointment</p>
+    </div>
+    
+    <div class="direction-steps">
+        <h5 class="mb-3">From Main Entrance</h5>
+        
+        <div class="step">
+            <div class="step-number">1</div>
+            <div>Enter through the main doors and proceed straight ahead to the central lobby</div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">2</div>
+            <div>Take the elevators on your right to the {{ appointment.department|title }} floor (Floor 2)</div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">3</div>
+            <div>When you exit the elevator, turn left and follow the signs for {{ appointment.department|title }}</div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">4</div>
+            <div>Check in at the {{ appointment.department|title }} reception desk</div>
+        </div>
+    </div>
+    
+    <div class="map-container">
+        <div class="text-center">
+            <i class="bi bi-map" style="font-size: 3rem; color: #6c757d;"></i>
+            <p class="mt-2">Interactive map would display here</p>
+        </div>
+    </div>
+    
+    <div class="d-grid gap-2">
+        <a href="{{ url_for('kiosk.confirm_checkin', appointment_id=appointment.id) }}" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Back
+</a>
+        <a href="{{ url_for('kiosk.checkin') }}" class="btn btn-primary">
+            <i class="bi bi-house-door"></i> Return to Home Screen
+        </a>
+    </div>
+</div>
+{% endblock %}

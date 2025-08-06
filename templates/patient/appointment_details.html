@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Appointment Details{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Appointment Details</h4>
+    </div>
+    <div class="card-body">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h5>Appointment Information</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <strong>Date & Time:</strong> {{ format_datetime(appointment.scheduled_time) }}
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Department:</strong> {{ appointment.department|title }}
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Status:</strong> 
+                        <span class="badge bg-{{ 'success' if appointment.status == 'completed' else 'warning' }}">
+                            {{ appointment.status|title }}
+                        </span>
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Urgency Level:</strong> 
+                        <span class="badge bg-{{ ['success', 'info', 'warning', 'danger', 'danger'][appointment.urgency_level-1] }}">
+                            Level {{ appointment.urgency_level }}
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="col-md-6">
+                <h5>Medical Information</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <strong>Assigned Doctor:</strong> 
+                        {% if appointment.doctor %}
+                            Dr. {{ appointment.doctor.first_name }} {{ appointment.doctor.last_name }}
+                        {% else %}
+                            Not assigned yet
+                        {% endif %}
+                    </li>
+                    <li class="list-group-item">
+    <strong>Room:</strong> 
+    {% if appointment.room %}
+        {{ appointment.room.identifier }} ({{ appointment.room.location }})
+    {% else %}
+        Not assigned yet
+    {% endif %}
+</li>
+                    <li class="list-group-item">
+                        <strong>Check-in Time:</strong> 
+                        {% if appointment.actual_checkin %}
+                            {{ format_datetime(appointment.actual_checkin) }}
+                        {% else %}
+                            Not checked in
+                        {% endif %}
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="mb-4">
+            <h5>Triage Notes</h5>
+            <div class="card">
+                <div class="card-body">
+                    {% if appointment.triage_notes %}
+                        {{ appointment.triage_notes|nl2br }}
+                    {% else %}
+                        <p class="text-muted">No triage notes available</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="d-grid gap-2 d-md-flex">
+            <a href="{{ url_for('patient.appointments') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Back to Appointments
+            </a>
+            {% if appointment.status == 'scheduled' %}
+            <a href="{{ url_for('patient.reschedule_appointment', appointment_id=appointment.id) }}" 
+               class="btn btn-outline-primary">
+                <i class="bi bi-calendar-check"></i> Reschedule
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+Flask-WTF
+Flask-Login
+Flask-SocketIO
+Flask-Mail
+python-dotenv
+python-engineio
+python-socketio
+mysql-connector-python
+reportlab
+email-validator

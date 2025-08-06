@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Confirm Check-in{% endblock %}
+
+{% block styles %}
+<style>
+    .kiosk-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem;
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+    .patient-info {
+        background-color: white;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="kiosk-container">
+    <div class="text-center mb-4">
+        <h2>Confirm Your Appointment</h2>
+        <p class="lead">Please verify your information</p>
+    </div>
+    
+    <div class="patient-info">
+        <h4>{{ patient.first_name }} {{ patient.last_name }}</h4>
+        <p class="text-muted">{{ patient.medical_record_number }}</p>
+        <hr>
+        
+        <h5>Today's Appointments</h5>
+        {% if appointments %}
+        <div class="list-group">
+            {% for appointment in appointments %}
+            <div class="list-group-item">
+                <div class="d-flex w-100 justify-content-between">
+                    <h6 class="mb-1">{{ appointment.department|title }} Appointment</h6>
+                    <small>{{ format_datetime(appointment.scheduled_time, 'short') }}</small>
+                </div>
+                <p class="mb-1">Status: 
+                    <span class="badge bg-{{ 'success' if appointment.status == 'completed' else 'warning' }}">
+                        {{ appointment.status|title }}
+                    </span>
+                </p>
+                <div class="mt-2">
+                    <a href="{{ url_for('kiosk.confirm_checkin', appointment_id=appointment.id) }}" 
+                       class="btn btn-sm btn-primary">
+                        Check In
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-warning">
+            No appointments found for today.
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="{{ url_for('kiosk.checkin') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back
+        </a>
+    </div>
+</div>
+{% endblock %}

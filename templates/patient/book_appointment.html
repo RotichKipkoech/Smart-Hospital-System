@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Book Appointment{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Book an Appointment</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('patient.book_appointment') }}">
+                    {{ form.hidden_tag() }}
+                    {{ triage_form.hidden_tag() }}
+
+                    <!-- AppointmentForm Fields -->
+                    <div class="mb-3">
+                        {{ form.reason.label(class="form-label") }}
+                        {{ form.reason(class="form-control") }}
+                        {% if form.reason.errors %}
+                            <div class="invalid-feedback d-block">{{ form.reason.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.department.label(class="form-label") }}
+                        {{ form.department(class="form-control") }}
+                        {% if form.department.errors %}
+                            <div class="invalid-feedback d-block">{{ form.department.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.preferred_time.label(class="form-label") }}
+                        {{ form.preferred_time(class="form-control", type="datetime-local") }}
+                        {% if form.preferred_time.errors %}
+                            <div class="invalid-feedback d-block">{{ form.preferred_time.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.notes.label(class="form-label") }}
+                        {{ form.notes(class="form-control", rows="3") }}
+                        {% if form.notes.errors %}
+                            <div class="invalid-feedback d-block">{{ form.notes.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+
+                    <hr>
+
+                    <!-- TriageForm Fields -->
+                    <div class="mb-3">
+                        {{ triage_form.symptoms.label(class="form-label") }}
+                        {{ triage_form.symptoms(class="form-control", rows="3") }}
+                        {% if triage_form.symptoms.errors %}
+                            <div class="invalid-feedback d-block">{{ triage_form.symptoms.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ triage_form.bp_systolic.label(class="form-label") }}
+                        {{ triage_form.bp_systolic(class="form-control") }}
+                        {% if triage_form.bp_systolic.errors %}
+                            <div class="invalid-feedback d-block">{{ triage_form.bp_systolic.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ triage_form.bp_diastolic.label(class="form-label") }}
+                        {{ triage_form.bp_diastolic(class="form-control") }}
+                        {% if triage_form.bp_diastolic.errors %}
+                            <div class="invalid-feedback d-block">{{ triage_form.bp_diastolic.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ triage_form.heart_rate.label(class="form-label") }}
+                        {{ triage_form.heart_rate(class="form-control") }}
+                        {% if triage_form.heart_rate.errors %}
+                            <div class="invalid-feedback d-block">{{ triage_form.heart_rate.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ triage_form.oxygen_saturation.label(class="form-label") }}
+                        {{ triage_form.oxygen_saturation(class="form-control") }}
+                        {% if triage_form.oxygen_saturation.errors %}
+                            <div class="invalid-feedback d-block">{{ triage_form.oxygen_saturation.errors[0] }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-grid">
+                        {{ form.submit(class="btn btn-primary") }}
+                    </div>
+                </form>
+
+                <div class="mt-3 text-center">
+                    <a href="{{ url_for('patient.dashboard') }}" class="btn btn-link">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
